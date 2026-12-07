@@ -7,6 +7,7 @@ const E=id=>document.getElementById(id);let THREE,OrbitControls;
 try{THREE=await import('three');({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));}catch(e){console.error(e);E('loading').style.display='none';E('error').style.display='flex';throw e}
 const T=THREE,root=E('scene');let renderer,scene,camera,controls,roofGroup,spotlights=[],seatDefs=[],seatObjects=[],rayTargets=[],labels=[],selected=null,night=true,roofVisible=false;const palette={choc:0x3c2520,cloth:0x627f9a,burg:0x662036,bronze:0xb78c53,amber:0xb77b38};const storage='claudia-jorge-wedding-assignments-v2';
 const central = Boolean(window.google?.script?.run);
+const vercelView = !central && location.hostname.endsWith('.vercel.app');
 let revision = null;
 let busy = false;
 let assignments = {};
@@ -76,10 +77,11 @@ function rpc(method, ...args) {
 
 function syncControls(message) {
   for (const id of ['save', 'clear', 'import', 'csv', 'json']) {
-    E(id).disabled = busy || (central && revision === null);
+    const editsAssignments = id === 'save' || id === 'clear' || id === 'import';
+    E(id).disabled = busy || (central && revision === null) || (vercelView && editsAssignments);
   }
   E('refresh').disabled = busy;
-  E('guest').readOnly = busy;
+  E('guest').readOnly = busy || vercelView;
   E('sync-message').textContent = message;
 }
 
@@ -140,6 +142,7 @@ async function saveChanges(changes, onlyVacant = false) {
 
 function changeSeat(name) {
   if (central) return saveChanges([{ id: selectedId, name }]);
+  if (vercelView) return;
   if (name) assignments[selectedId] = name;
   else delete assignments[selectedId];
   select(selectedId);
@@ -159,10 +162,13 @@ E('refresh').onclick = () => {
 if (central) {
   E('import-label').textContent = 'Migrar asignaciones existentes (JSON)';
 } else {
-  syncControls('Modo local · Las asignaciones se guardan en este navegador.');
+  syncControls(vercelView
+    ? 'Usa el botón de arriba para asignar y guardar en Google Sheets. Si tienes asignaciones anteriores en este navegador, descárgalas con Guardar JSON para migrarlas.'
+    : 'Modo local · Las asignaciones se guardan en este navegador.');
 }
 function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)}
 E('json').onclick=()=>download('Claudia_Jorge_Asientos_3D.json',JSON.stringify({event:'Claudia & Jorge 12.12.2026',version:3,assignments},null,2),'application/json');E('csv').onclick=()=>{let rows=[['Mesa','Asiento','Invitado','Tipo'],...seatDefs.map(s=>[s.table,s.number,assignments[s.id]||'',s.high?'Mesa alta':'Mesa sinuosa'])];let txt='\ufeff'+rows.map(a=>a.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');download('Claudia_Jorge_Invitados_Por_Asiento.csv',txt,'text/csv;charset=utf-8')};E('import').onchange = async e => {
+  if (vercelView) return;
   const file = e.target.files?.[0];
   if (!file) return;
   try {
