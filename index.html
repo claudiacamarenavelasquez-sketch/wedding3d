@@ -1,12 +1,92 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claudia & Jorge · Wedding 3D Render</title><style>
 :root{--bg:#171415;--panel:#211b1b;--line:#584743;--fg:#f6ebe3;--muted:#c3b0a8;--gold:#cba577;--burg:#722638;--green:#71c6a1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,Segoe UI,Arial,sans-serif}header{height:76px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line);background:#211918}h1{font:400 28px Georgia,serif;margin:0}.kicker{font-size:10px;letter-spacing:.2em;color:#cfad93;text-transform:uppercase}.sub{font-size:12px;color:var(--muted);margin-top:4px}.counter{padding:9px 13px;border:1px solid #745a52;border-radius:30px;font-size:12px;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;height:calc(100dvh - 76px);min-height:630px}.viewport{min-width:0;position:relative;background:radial-gradient(circle at center,#514039,#1b1818);overflow:hidden}#scene{height:100%;width:100%;display:block;cursor:grab;touch-action:none}.toolbar{position:absolute;left:15px;top:15px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 30px);z-index:5}.toolbar button{background:#211b1bdc;backdrop-filter:blur(8px)}button,select,input{font:inherit}button{cursor:pointer;color:#f7eae4;background:#3a2b2b;border:1px solid #78615a;border-radius:7px;padding:9px 11px;font-size:12px}button:hover{background:#5d3a3c}button.active,button.primary{background:#7c3547;border-color:#b4788a}button:disabled{opacity:.6;cursor:default}.tip{position:absolute;left:16px;bottom:16px;right:16px;width:max-content;max-width:calc(100% - 32px);padding:10px 13px;border-radius:8px;background:#201817e0;color:#f4e4d9;font-size:11px;line-height:1.5;pointer-events:none}.status{position:absolute;right:14px;bottom:16px;padding:7px 11px;background:#171312dc;border:1px solid #745a52;border-radius:6px;font-size:11px;color:#e6c9af}aside{overflow:auto;background:var(--panel);padding:20px;border-left:1px solid var(--line)}h2{font:400 23px Georgia,serif;margin:0 0 11px}h3{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:#d6b5a3;margin:23px 0 12px}p{font-size:12px;color:#c5b8ae;line-height:1.58}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.stat{padding:13px 6px;text-align:center;border:1px solid #66504d;background:#2c2220;border-radius:8px}.stat b{display:block;font-size:23px;font-weight:500}.stat span{font-size:10px;color:#bfada6}.info{background:#2e2523;border-left:3px solid #b18c70;padding:10px 12px;font-size:12px;line-height:1.55;color:#e8d5c7}label{font-size:12px;color:#dac6bb;display:block;margin:12px 0 7px}select,input{width:100%;background:#151213;color:#fff;border:1px solid #6b5851;padding:11px;border-radius:7px}input:focus,select:focus{outline:2px solid #a87077}.buttons{display:flex;gap:8px;margin:12px 0}.buttons>*{flex:1}.legend{display:flex;gap:15px;font-size:11px;color:#d1c1b7;margin:16px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.seatlist{max-height:320px;overflow:auto;border:1px solid #5e4a45;border-radius:7px}.seat{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;gap:12px;border-bottom:1px solid #463b38;font-size:12px;cursor:pointer}.seat:hover{background:#3a2d2b}.seat:last-child{border:0}.seat span{color:#c7b3aa;text-align:right}.footer{font-size:11px;color:#a9958e;line-height:1.55;margin:20px 0}.busy{position:absolute;inset:0;background:#191718;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:8;font:18px Georgia,serif}.busy small{font:12px Inter,Arial;color:#ceb6a3}.error{display:none;position:absolute;inset:0;z-index:9;background:#1d1919;color:#f0dfd2;padding:30px;align-items:center;justify-content:center;text-align:center;flex-direction:column}.error code{color:#d2ad95} @media(max-width:900px){.layout{display:block;height:auto}.viewport{height:66dvh;min-height:470px}aside{border-left:0;border-top:1px solid var(--line)}header{height:auto;min-height:75px}h1{font-size:23px}.counter{font-size:10px}.toolbar{right:14px}.toolbar button{padding:8px}}
 .sheets-link{display:inline-block;margin-top:12px;color:var(--fg);background:#7c3547;border:1px solid #b4788a;border-radius:7px;padding:9px 11px;font-size:12px;text-decoration:none}.sheets-link:hover{background:#5d3a3c}.sheets-link[hidden]{display:none}
-</style></head><body><header><div><div class="kicker">Wedding design studio · 12.12.2026</div><h1>Claudia <span style="color:#bb8390">&</span> Jorge</h1><div class="sub">Recepción · Render 3D interactivo optimizado + distribución de invitados</div></div><div class="counter" id="topcount">0 / 168 asientos asignados</div></header><div class="layout"><section class="viewport"><div id="scene"></div><div class="toolbar"><button id="view3d" class="active">Vista render</button><button id="viewtop">Vista aérea</button><button id="viewfront">Desde ingreso</button><button id="roof">Ver techo chocolate</button><button id="day">Luz ambiente</button><button id="reset">Centrar</button></div><div class="tip">🖱 Arrastra para girar · Rueda para zoom · Clic sobre una silla para asignar un nombre · El techo se oculta por defecto para visualizar las mesas</div><div class="status" id="status">Vista 3D · 168 sillas seleccionables</div><div class="busy" id="loading">Preparando el salón… <small>Materiales, iluminación y mobiliario 3D</small></div><div class="error" id="error"><h2>No se pudo cargar el motor 3D</h2><p>Este render necesita conexión a internet para cargar la biblioteca 3D. Abre este HTML en Chrome o Edge con conexión activa.</p></div></section><aside><h2>Seating plan</h2><p>Selecciona una silla en el salón. Cada puesto mantiene su propio nombre, incluso al cambiar de vista.</p><div class="stats"><div class="stat"><b id="assigned">0</b><span>Asignados</span></div><div class="stat"><b id="free">168</b><span>Disponibles</span></div><div class="stat"><b>168</b><span>Puestos</span></div></div><div class="info"><strong>Distribución confirmada:</strong> 6 mesas sinuosas × 24 = 144 sillas, más 4 mesas altas × 6 = 24 sillas. Quedan <strong>52 asientos</strong> por definir para la meta de 220 invitados. No se han agregado mesas no aprobadas.</div><a id="open-sheets" class="sheets-link" href="https://script.google.com/macros/s/AKfycbw4qRgcvI3qfSK4VPLUFRBxh7njCiVwbt7UGbQAkuyRHm2JhYgqyMpQuFbATrB2R2Q/exec" target="_blank" rel="noopener noreferrer">Abrir render conectado a Sheets</a><p id="sync-message" role="status"></p><button id="refresh" hidden>Actualizar desde Sheets</button><h3>Asignar un invitado</h3><label for="seatselect">Mesa y asiento</label><select id="seatselect"></select><label for="guest">Nombre y apellido</label><input id="guest" placeholder="Ej.: María Camarena" autocomplete="off"><div class="buttons"><button class="primary" id="save">Guardar nombre</button><button id="clear">Liberar asiento</button></div><div class="legend"><span><i class="dot" style="background:#d59a56"></i>Disponible</span><span><i class="dot" style="background:#63c59f"></i>Asignado</span><span><i class="dot" style="background:#e9e9ff"></i>Seleccionado</span></div><h3>Listado y búsqueda</h3><input id="search" placeholder="Buscar por nombre o asiento"><div class="seatlist" id="seatlist"></div><h3>Respaldar tu distribución</h3><div class="buttons"><button id="csv">Descargar Excel (CSV)</button><button id="json">Guardar JSON</button></div><label id="import-label" for="import">Recuperar asignaciones (JSON)</label><input type="file" id="import" accept=".json,application/json"><p class="footer">Las dimensiones y acabados son una interpretación visual de los documentos, no un levantamiento estructural certificado. El escenario, dulces y torta están eliminados. El acceso está al nivel del piso, frente a la barra, y el bosque de velas se sitúa fuera del toldo. Para verificar circulación y completar 220 sillas se necesita el plano actualizado de producción.</p></aside></div>
+</style></head><body><header><div><div class="kicker">Wedding design studio · 12.12.2026</div><h1>Claudia <span style="color:#bb8390">&</span> Jorge</h1><div class="sub">Recepción · Render 3D interactivo optimizado + distribución de invitados</div></div><div class="counter" id="topcount">0 / 168 asientos asignados</div></header><div class="layout"><section class="viewport"><div id="scene"></div><div class="toolbar"><button id="view3d" class="active">Vista render</button><button id="viewtop">Vista aérea</button><button id="viewfront">Desde ingreso</button><button id="roof">Ver techo chocolate</button><button id="day">Luz ambiente</button><button id="reset">Centrar</button></div><div class="tip">🖱 Arrastra para girar · Rueda para zoom · Clic sobre una silla para asignar un nombre · El techo se oculta por defecto para visualizar las mesas</div><div class="status" id="status">Vista 3D · 168 sillas seleccionables</div><div class="busy" id="loading">Preparando el salón… <small>Materiales, iluminación y mobiliario 3D</small></div><div class="error" id="error"><h2>No se pudo cargar el motor 3D</h2><p>Este render necesita conexión a internet para cargar la biblioteca 3D. Abre este HTML en Chrome o Edge con conexión activa.</p></div></section><aside><h2>Seating plan</h2><p>Selecciona una silla en el salón. Cada puesto mantiene su propio nombre, incluso al cambiar de vista.</p><div class="stats"><div class="stat"><b id="assigned">0</b><span>Asignados</span></div><div class="stat"><b id="free">168</b><span>Disponibles</span></div><div class="stat"><b>168</b><span>Puestos</span></div></div><div class="info"><strong>Distribución confirmada:</strong> 6 mesas sinuosas × 24 = 144 sillas, más 4 mesas altas × 6 = 24 sillas. Quedan <strong>52 asientos</strong> por definir para la meta de 220 invitados. No se han agregado mesas no aprobadas.</div><a id="open-sheets" class="sheets-link" href="https://script.google.com/macros/s/AKfycbw4qRgcvI3qfSK4VPLUFRBxh7njCiVwbt7UGbQAkuyRHm2JhYgqyMpQuFbATrB2R2Q/exec" target="_blank" rel="noopener noreferrer">Abrir render conectado a Sheets</a><button id="connect-google" hidden>Conectar con Google Sheets</button><p id="sync-message" role="status"></p><button id="refresh" hidden>Actualizar desde Sheets</button><h3>Asignar un invitado</h3><label for="seatselect">Mesa y asiento</label><select id="seatselect"></select><label for="guest">Nombre y apellido</label><input id="guest" placeholder="Ej.: María Camarena" autocomplete="off"><div class="buttons"><button class="primary" id="save">Guardar nombre</button><button id="clear">Liberar asiento</button></div><div class="legend"><span><i class="dot" style="background:#d59a56"></i>Disponible</span><span><i class="dot" style="background:#63c59f"></i>Asignado</span><span><i class="dot" style="background:#e9e9ff"></i>Seleccionado</span></div><h3>Listado y búsqueda</h3><input id="search" placeholder="Buscar por nombre o asiento"><div class="seatlist" id="seatlist"></div><h3>Respaldar tu distribución</h3><div class="buttons"><button id="csv">Descargar Excel (CSV)</button><button id="json">Guardar JSON</button><button id="legacy-json" hidden>Exportar asignaciones anteriores</button></div><label id="import-label" for="import">Recuperar asignaciones (JSON)</label><input type="file" id="import" accept=".json,application/json"><p class="footer">Las dimensiones y acabados son una interpretación visual de los documentos, no un levantamiento estructural certificado. El escenario, dulces y torta están eliminados. El acceso está al nivel del piso, frente a la barra, y el bosque de velas se sitúa fuera del toldo. Para verificar circulación y completar 220 sillas se necesita el plano actualizado de producción.</p></aside></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script><script type="module">
 const E=id=>document.getElementById(id);let THREE,OrbitControls;
 try{THREE=await import('three');({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));}catch(e){console.error(e);E('loading').style.display='none';E('error').style.display='flex';throw e}
 const T=THREE,root=E('scene');let renderer,scene,camera,controls,roofGroup,spotlights=[],seatDefs=[],seatObjects=[],rayTargets=[],labels=[],selected=null,night=true,roofVisible=false;const palette={choc:0x3c2520,cloth:0x627f9a,burg:0x662036,bronze:0xb78c53,amber:0xb77b38};const storage='claudia-jorge-wedding-assignments-v2';
-const central = Boolean(window.google?.script?.run);
+const embedded = Boolean(window.google?.script?.run);
+const googleConfig = {
+  clientId: '882625712111-g9vp9dvcvm6e1u6soth065449u0ia1pe.apps.googleusercontent.com',
+  deploymentId: 'AKfycbyGFC_HSJTurZZPCx6N01Aqw12rWOaFhHPYjPYYoYN3-pbY1YKCDll5q6XXugmQUaDD'
+};
+const googleApi = !embedded && location.origin === 'https://layoutwedding.vercel.app' &&
+  Boolean(googleConfig.clientId && googleConfig.deploymentId);
+const central = embedded || googleApi;
+let googleToken = '';
+let googleExpiresAt = 0;
+let tokenClient;
+
+function connectGoogle() {
+  if (busy || !tokenClient) return;
+  revision = null;
+  googleToken = '';
+  busy = true;
+  syncControls('Esperando autorización de Google…');
+  try {
+    tokenClient.requestAccessToken();
+  } catch (error) {
+    googleAuthFailed(error.message);
+  }
+}
+
+function googleAuthFailed(reason) {
+  busy = false;
+  syncControls('No se pudo autorizar Google Sheets. ' + (reason || 'Vuelve a intentarlo.'));
+}
+
+function prepareGoogle() {
+  const button = E('connect-google');
+  button.hidden = false;
+  button.disabled = true;
+  button.onclick = connectGoogle;
+  syncControls('Inicia sesión con Google para cargar los asientos de la hoja.');
+  const script = document.createElement('script');
+  script.src = 'https://accounts.google.com/gsi/client';
+  script.onerror = () => syncControls('No se pudo cargar el inicio de sesión de Google. Recarga la página.');
+  script.onload = () => {
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: googleConfig.clientId,
+      scope: 'https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email',
+      include_granted_scopes: false,
+      callback: response => {
+        if (response.error || !response.access_token) {
+          googleAuthFailed(response.error_description);
+          return;
+        }
+        googleToken = response.access_token;
+        googleExpiresAt = Date.now() + Number(response.expires_in) * 1000;
+        busy = false;
+        refreshSeating();
+      },
+      error_callback: () => googleAuthFailed()
+    });
+    syncControls('Inicia sesión con Google para cargar los asientos de la hoja.');
+  };
+  document.head.append(script);
+}
+
+async function runGoogleScript(method, args) {
+  if (!googleToken || Date.now() >= googleExpiresAt - 60000) {
+    googleToken = '';
+    throw new Error('La sesión de Google venció. Vuelve a conectarte.');
+  }
+  const url = 'https://script.googleapis.com/v1/scripts/' + encodeURIComponent(googleConfig.deploymentId) + ':run';
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + googleToken, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ function: method, parameters: args })
+  });
+  if (response.status === 401) googleToken = '';
+  const payload = await response.json();
+  if (!response.ok || payload.error) {
+    const message = payload.error?.details?.[0]?.errorMessage || payload.error?.message;
+    throw new Error(message || 'Google Sheets devolvió un error.');
+  }
+  if (!payload.done || !payload.response?.result) throw new Error('Google no confirmó la operación.');
+  return payload.response.result;
+}
 const vercelView = !central && location.hostname.endsWith('.vercel.app');
 let revision = null;
 let busy = false;
@@ -70,6 +150,7 @@ function select(id,focus=false){selectedId=id;E('seatselect').value=id;E('guest'
 function paint(){for(let o of seatObjects){let m=o.id===selectedId?ringSelected:assignments[o.id]?.trim()?ringAssigned:ringAvailable;o.ring.material.color.copy(m.color);o.ring.material.opacity=o.id===selectedId?1:.88;o.ring.scale.setScalar(o.id===selectedId?1.35:1)}const n=seatDefs.filter(s=>assignments[s.id]?.trim()).length;E('assigned').textContent=n;E('free').textContent=seatDefs.length-n;E('topcount').textContent=`${n} / ${seatDefs.length} asientos asignados`;if(!central){try{localStorage.setItem(storage,JSON.stringify(assignments))}catch{}}listSeats()}
 function listSeats(){let q=E('search').value.trim().toLowerCase(),parent=E('seatlist');parent.replaceChildren();for(const s of seatDefs){const nm=assignments[s.id]||'';if(q&&!(s.label+' '+s.id+' '+nm).toLowerCase().includes(q))continue;let row=document.createElement('div');row.className='seat';let a=document.createElement('b');a.textContent=s.id;let b=document.createElement('span');b.textContent=nm||'Libre';row.append(a,b);row.onclick=()=>select(s.id,true);parent.appendChild(row)}}
 function rpc(method, ...args) {
+  if (googleApi) return runGoogleScript(method, args);
   return new Promise((resolve, reject) => {
     google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[method](...args);
   });
@@ -80,7 +161,8 @@ function syncControls(message) {
     const editsAssignments = id === 'save' || id === 'clear' || id === 'import';
     E(id).disabled = busy || (central && revision === null) || (vercelView && editsAssignments);
   }
-  E('refresh').disabled = busy;
+  E('refresh').disabled = busy || (googleApi && !googleToken);
+  E('connect-google').disabled = busy || !tokenClient;
   E('guest').readOnly = busy || vercelView;
   E('sync-message').textContent = message;
 }
@@ -159,6 +241,20 @@ E('refresh').onclick = () => {
   if (E('guest').value === (assignments[selectedId] || '') ||
       confirm('¿Actualizar desde Sheets? Se descartará el nombre que estabas escribiendo.')) refreshSeating();
 };
+if (googleApi) {
+  E('save').textContent = 'Guardar en Google Sheets';
+  try {
+    const previous = JSON.parse(localStorage.getItem(storage) || '{}');
+    const legacy = Object.fromEntries(seatDefs.filter(seat =>
+      typeof previous?.[seat.id] === 'string' && previous[seat.id].trim()
+    ).map(seat => [seat.id, previous[seat.id]]));
+    if (Object.keys(legacy).length) {
+      E('legacy-json').hidden = false;
+      E('legacy-json').onclick = () => download('Wedding_3D_Asignaciones_Anteriores.json',
+        JSON.stringify({ assignments: legacy }, null, 2), 'application/json');
+    }
+  } catch {}
+}
 if (central) {
   E('import-label').textContent = 'Migrar asignaciones existentes (JSON)';
 } else {
@@ -203,5 +299,5 @@ E('view3d').onclick=()=>cameraTo('render');E('viewtop').onclick=()=>cameraTo('to
 const raycaster=new T.Raycaster(),pointer=new T.Vector2();let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;let dd=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(dd>6)return;let r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);let intersections=raycaster.intersectObjects(rayTargets,false);if(intersections.length){select(intersections[0].object.userData.seatId,true)}});
 function resize(){let w=root.clientWidth,h=root.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}window.addEventListener('resize',resize);new ResizeObserver(resize).observe(root);
 // render loop with actual geometry, dynamic controls and lighting
-let previousFrame=0;function tick(now=0){requestAnimationFrame(tick);if(now-previousFrame<32)return;previousFrame=now;controls.update();renderer.render(scene,camera)}select(selectedId);if(central)refreshSeating();resize();E('loading').style.display='none';tick();
+let previousFrame=0;function tick(now=0){requestAnimationFrame(tick);if(now-previousFrame<32)return;previousFrame=now;controls.update();renderer.render(scene,camera)}select(selectedId);if(embedded)refreshSeating();else if(googleApi)prepareGoogle();resize();E('loading').style.display='none';tick();
 </script></body></html>
