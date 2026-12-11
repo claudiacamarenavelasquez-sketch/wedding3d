@@ -15,3 +15,10 @@ El mismo `index.html` funciona en modo local al abrirlo como HTML y en modo comp
 Cada guardado comprueba la versión de la distribución bajo un bloqueo del proyecto. Si la versión cambió aunque fuera en otro asiento, vuelve a cargar la hoja y pide revisar el nombre antes de reintentar. Una única operación de la API de Sheets guarda el cambio y una copia JSON del estado anterior en **Respaldos**. Conserva además exportaciones JSON o CSV en una ubicación privada como copias independientes. Para recuperar un estado completo, revisa primero las diferencias y usa el historial de versiones de Google Sheets durante una pausa de edición, o recupera asignaciones individuales desde el render consultando el JSON del respaldo.
 
 GitHub conserva el código. Para publicar una actualización del render compartido, copia el HTML actualizado a Apps Script y crea una nueva versión de la implementación existente. La URL de GitHub o una copia estática del HTML sigue operando en modo local.
+
+
+## Lounge Box 1 y 2 (actualización 11 de diciembre de 2026)
+
+La pestaña `Asientos` del archivo privado **Wedding List** incluye ahora 200 cupos asignables: 144 en mesas curvas (`M1`–`M6`), 24 en mesas altas (`A1`–`A4`) y 32 en las dos zonas lounge (`L1` y `L2`, 16 cada una). Se copiaron los nombres de la pestaña `Hoja 5`, se dejó sin nombre cada acompañante no identificado y se agregó una referencia en la columna H. Las posiciones de lounge son **cupos conceptuales** y no certifican 16 sillas físicas por lounge.
+
+No subir los nombres ni exportaciones del Google Sheet a GitHub (repositorio público). La pestaña privada `Asientos` es la fuente de verdad. Se mantienen las repeticiones preexistentes de nombre hasta que los organizadores las revisen.
