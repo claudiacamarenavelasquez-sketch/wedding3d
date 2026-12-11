@@ -1,4 +1,4 @@
-const SEAT_ID = /^(?:M[1-6]-(?:0[1-9]|1[0-9]|2[0-4])|A[1-4]-0[1-6])$/;
+const SEAT_ID = /^(?:M[1-6]-(?:0[1-9]|1[0-9]|2[0-4])|A[1-4]-0[1-6]|L[12]-(?:0[1-9]|1[0-6]))$/;
 
 function doGet() {
   openBook_();
@@ -22,13 +22,13 @@ function readSeating() {
 }
 
 function readRows_(sheet) {
-  if (!sheet || sheet.getLastRow() !== 169) throw new Error('La hoja debe contener los 168 asientos.');
-  const rows = sheet.getRange('A1:G169').getValues();
+  if (!sheet || sheet.getLastRow() !== 201) throw new Error('La hoja debe contener los 200 puestos.');
+  const rows = sheet.getRange('A1:G201').getValues();
   const assignments = {};
   const seen = new Set();
   for (const [id, table, number, type, guest] of rows.slice(1)) {
     if (!SEAT_ID.test(id) || seen.has(id) || table !== id.split('-')[0] ||
-        number !== Number(id.slice(-2)) || type !== (id[0] === 'M' ? 'Curva' : 'Alta') ||
+        number !== Number(id.slice(-2)) || type !== (id[0] === 'M' ? 'Curva' : id[0] === 'A' ? 'Alta' : 'Lounge') ||
         typeof guest !== 'string') throw new Error('La hoja contiene un asiento inválido.');
     seen.add(id);
     if (guest) assignments[id] = guest;
@@ -44,7 +44,7 @@ function revision_(version, assignments) {
 
 function saveSeating(revision, changes, onlyVacant) {
   const book = openBook_();
-  if (!Array.isArray(changes) || !changes.length || changes.length > 168) throw new Error('Cambios inválidos.');
+  if (!Array.isArray(changes) || !changes.length || changes.length > 200) throw new Error('Cambios inválidos.');
   const proposed = new Map();
   for (const change of changes) {
     if (!change || typeof change.id !== 'string' || !SEAT_ID.test(change.id) || proposed.has(change.id) ||
@@ -73,11 +73,14 @@ function saveSeating(revision, changes, onlyVacant) {
       else delete next[id];
       requests.push(update_(sheet.getSheetId(), row, 4, [name, name ? 'Asignado' : 'Libre']));
     }
-    const names = new Set();
-    for (const [id, name] of Object.entries(next)) {
-      const key = name.normalize('NFC').replace(/\s+/g, ' ').toLocaleLowerCase('es');
-      if (names.has(key)) return { duplicate: id };
-      names.add(key);
+    // Existing identical names in Hoja 5 may be different people.
+    // Preserve them; only reject newly introduced duplicates.
+    const keyOf = name => name.normalize('NFC').replace(/\s+/g, ' ').toLocaleLowerCase('es');
+    for (const [id, name] of proposed) {
+      if (!name || name === (state.assignments[id] || '')) continue;
+      const other = Object.entries(next).find(([seatId, guest]) =>
+        seatId !== id && keyOf(guest) === keyOf(name));
+      if (other) return { duplicate: other[0] };
     }
     if (!requests.length) return { revision: state.revision, assignments: next };
 
