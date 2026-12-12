@@ -1,8 +1,31 @@
 const SEAT_ID = /^(?:M[1-6]-(?:0[1-9]|1[0-9]|2[0-4])|A[1-4]-0[1-6]|L[12]-(?:0[1-9]|1[0-6]))$/;
 
-function doGet() {
-  openBook_();
-  return HtmlService.createHtmlOutputFromFile('Index').setTitle('Claudia & Jorge · Wedding 3D');
+// Public endpoint: read-only seating data for anyone with the link.
+// Deploy as "Execute as me" and access "Anyone", but never enable writes here.
+function doGet(e) {
+  if (e && e.parameter && e.parameter.mode === 'public') {
+    const callback = String(e.parameter.callback || '');
+    if (!/^wedding3dPublic_[A-Za-z0-9_]{1,64}$/.test(callback)) {
+      return ContentService.createTextOutput('Invalid callback');
+    }
+    try {
+      const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+      if (!spreadsheetId) throw new Error('La hoja no está configurada.');
+      const sheet = SpreadsheetApp.openById(spreadsheetId).getSheetByName('Asientos');
+      const seating = readRows_(sheet);
+      const data = {ok:true, assignments:seating.assignments};
+      return ContentService.createTextOutput(callback + '(' + JSON.stringify(data) + ');')
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    } catch (error) {
+      const data = {ok:false, error:'No se pudo cargar la distribución.'};
+      return ContentService.createTextOutput(callback + '(' + JSON.stringify(data) + ');')
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+  }
+  // The public /exec view is intentionally read-only. Editors use the
+  // OAuth-protected Vercel page to make changes.
+  return HtmlService.createHtmlOutput('<p>Abre el plano 3D desde <a href="https://layoutwedding.vercel.app">Wedding 3D</a>.</p>')
+    .setTitle('Claudia & Jorge · Wedding 3D');
 }
 
 function openBook_() {
