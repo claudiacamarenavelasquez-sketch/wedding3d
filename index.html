@@ -41,7 +41,7 @@ function prepareGoogle() {
   button.hidden = false;
   button.disabled = true;
   button.onclick = connectGoogle;
-  syncControls('Inicia sesión con Google para cargar los asientos de la hoja.');
+  syncControls('Puedes ver los asientos sin iniciar sesión. Conéctate con Google solo para editar.');
   const script = document.createElement('script');
   script.src = 'https://accounts.google.com/gsi/client';
   script.onerror = () => syncControls('No se pudo cargar el inicio de sesión de Google. Recarga la página.');
@@ -62,7 +62,7 @@ function prepareGoogle() {
       },
       error_callback: () => googleAuthFailed()
     });
-    syncControls('Inicia sesión con Google para cargar los asientos de la hoja.');
+    syncControls('Puedes ver los asientos sin iniciar sesión. Conéctate con Google solo para editar.');
   };
   document.head.append(script);
 }
@@ -137,6 +137,42 @@ async function runGoogleScript(method, args) {
   if (method === 'readSeating') return readSeatingDirect();
   if (method === 'saveSeating') return saveSeatingDirect(...args);
   throw new Error('Operación desconocida');
+}
+
+const publicSeatingEndpoint = 'https://script.google.com/macros/s/AKfycbw4qRgcvI3qfSK4VPLUFRBxh7njCiVwbt7UGbQAkuyRHm2JhYgqyMpQuFbATrB2R2Q/exec';
+let publicLoadNumber=0;
+// Anonymous read-only view: the public endpoint returns seat IDs and guest names only.
+function refreshPublicSeating() {
+  if (!googleApi || googleToken) return;
+  const ticket=++publicLoadNumber;
+  syncControls('Cargando distribución pública de solo lectura…');
+  const callback='wedding3dPublic_'+String(Date.now())+'_'+String(ticket);
+  const script=document.createElement('script');
+  let completed=false;
+  let timeout;
+  const finish=(message)=>{
+    if(completed) return;
+    completed=true;
+    clearTimeout(timeout);
+    delete window[callback];
+    script.remove();
+    syncControls(message);
+  };
+  window[callback]=result=>{
+    if(ticket!==publicLoadNumber)return;
+    if (!result?.ok || !result.assignments || typeof result.assignments!=='object') {
+      finish('La vista pública todavía no está disponible. Es necesario publicar el endpoint de lectura de Apps Script.');
+      return;
+    }
+    assignments=result.assignments;
+    revision=null; // Public viewers cannot edit.
+    select(selectedId);
+    finish('Vista pública cargada. Puedes ver y buscar invitados sin iniciar sesión. Inicia sesión solo para editar.');
+  };
+  script.onerror=()=>finish('No se pudo cargar la vista pública. Verifica la publicación de Apps Script.');
+  timeout=setTimeout(()=>finish('La lectura pública no respondió. Revisa la publicación de Apps Script.'),12000);
+  script.src=publicSeatingEndpoint+'?mode=public&callback='+encodeURIComponent(callback)+'&v='+Date.now();
+  document.head.append(script);
 }
 const vercelView = !central && location.hostname.endsWith('.vercel.app');
 let revision = null;
@@ -235,9 +271,9 @@ function syncControls(message) {
     const editsAssignments = id === 'save' || id === 'clear' || id === 'import';
     E(id).disabled = busy || (central && revision === null) || (vercelView && editsAssignments);
   }
-  E('refresh').disabled = busy || (googleApi && !googleToken);
+  E('refresh').disabled = busy;
   E('connect-google').disabled = busy || !tokenClient;
-  E('guest').readOnly = busy || vercelView;
+  E('guest').readOnly = busy || vercelView || (googleApi && revision === null);
   E('sync-message').textContent = message;
 }
 
@@ -312,11 +348,13 @@ E('search').oninput = listSeats;
 E('refresh').hidden = !central;
 E('open-sheets').hidden = central;
 E('refresh').onclick = () => {
+  if (googleApi && !googleToken) return refreshPublicSeating();
   if (E('guest').value === (assignments[selectedId] || '') ||
       confirm('¿Actualizar desde Sheets? Se descartará el nombre que estabas escribiendo.')) refreshSeating();
 };
 if (googleApi) {
   E('save').textContent = 'Guardar en Google Sheets';
+  E('connect-google').textContent = 'Iniciar sesión para editar';
   try {
     const previous = JSON.parse(localStorage.getItem(storage) || '{}');
     const legacy = Object.fromEntries(seatDefs.filter(seat =>
@@ -373,5 +411,5 @@ E('view3d').onclick=()=>cameraTo('render');E('viewtop').onclick=()=>cameraTo('to
 const raycaster=new T.Raycaster(),pointer=new T.Vector2();let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;let dd=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(dd>6)return;let r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);let intersections=raycaster.intersectObjects(rayTargets,false);if(intersections.length){select(intersections[0].object.userData.seatId,true)}});
 function resize(){let w=root.clientWidth,h=root.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}window.addEventListener('resize',resize);new ResizeObserver(resize).observe(root);
 // render loop with actual geometry, dynamic controls and lighting
-let previousFrame=0;function tick(now=0){requestAnimationFrame(tick);if(now-previousFrame<32)return;previousFrame=now;controls.update();renderer.render(scene,camera)}select(selectedId);if(embedded)refreshSeating();else if(googleApi)prepareGoogle();resize();E('loading').style.display='none';tick();
+let previousFrame=0;function tick(now=0){requestAnimationFrame(tick);if(now-previousFrame<32)return;previousFrame=now;controls.update();renderer.render(scene,camera)}select(selectedId);if(embedded)refreshSeating();else if(googleApi){prepareGoogle();refreshPublicSeating();}resize();E('loading').style.display='none';tick();
 </script></body></html>
